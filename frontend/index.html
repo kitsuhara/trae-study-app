@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF智能出题 - 记忆笔记助手</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>📚 PDF智能出题</h1>
+    <p>上传PDF笔记，AI自动生成记忆测试题</p>
+  </div>
+
+  <div class="container">
+    <div class="steps-indicator">
+      <div class="step active">
+        <span class="step-dot">1</span>
+        <span>上传PDF</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <span class="step-dot">2</span>
+        <span>预览内容</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <span class="step-dot">3</span>
+        <span>答题测试</span>
+      </div>
+    </div>
+
+    <!-- 上传区域 -->
+    <div id="upload-section" class="section">
+      <div class="card">
+        <div class="upload-zone" id="upload-zone">
+          <div class="icon">📁</div>
+          <h3>点击或拖拽上传PDF文件</h3>
+          <p>支持 .pdf 格式，最大 50MB</p>
+        </div>
+        <input type="file" id="file-input" accept=".pdf" hidden>
+
+        <div id="file-info" class="file-info hidden">
+          <span class="file-icon">📄</span>
+          <div class="file-details">
+            <h4 id="file-name">-</h4>
+            <p><span id="file-size">-</span> · <span id="char-count">-</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="preview-section" class="card hidden">
+        <div class="section-title">📖 PDF内容预览</div>
+        <div class="markdown-preview" id="markdown-content"></div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-primary hidden" id="btn-generate" onclick="generateQuiz()">
+          🤖 AI智能出题
+        </button>
+      </div>
+    </div>
+
+    <!-- 答题区域 -->
+    <div id="quiz-section" class="section hidden">
+      <div class="card">
+        <div class="section-title">📝 记忆测试</div>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;">
+          已答 <span id="answered-count">0</span> / <span id="total-count">0</span> 题
+        </p>
+        <div class="progress-bar">
+          <div class="fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="action-bar">
+        <button class="btn btn-success" id="btn-submit" onclick="submitQuiz()">
+          ✅ 提交答案
+        </button>
+      </div>
+
+      <div id="result-section" class="card hidden">
+        <div class="result-card">
+          <div class="score-circle" id="score-circle">
+            <span class="score-number" id="score-number">0</span>
+            <span class="score-label">分</span>
+          </div>
+          <div class="result-stats">
+            <div class="stat-item">
+              <div class="stat-value correct-val" id="correct-count">0</div>
+              <div class="stat-label">正确</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value wrong-val" id="wrong-count">0</div>
+              <div class="stat-label">错误</div>
+            </div>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="resetQuiz()">🔄 重新开始</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">处理中...</div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
